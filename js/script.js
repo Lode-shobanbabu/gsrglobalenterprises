@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof bootstrap !== 'undefined' && bootstrap.ScrollSpy) {
     const scrollSpyInstance = bootstrap.ScrollSpy.getInstance(document.body) || new bootstrap.ScrollSpy(document.body, {
       target: '#mainNavbar',
-      offset: 100
+      offset: 90
     });
     scrollSpyInstance?.refresh();
   }
