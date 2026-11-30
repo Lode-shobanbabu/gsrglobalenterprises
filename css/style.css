@@ -1137,7 +1137,7 @@ header.sticky-top.header-scrolled {
    C. Services Section - Compact 3 Cards Per Row Professional Corporate Grid
    ========================================================================== */
 .services-section {
-  padding: 50px 0 50px 0;
+  padding: 50px 0 0px 0;
   background-color: #ffffff;
   position: relative;
 }
@@ -2855,6 +2855,7 @@ header.sticky-top.header-scrolled {
   line-height: 1.25;
   letter-spacing: -0.02em;
   margin-bottom: 1rem;
+  text-transform: capitalize;
 }
 
 .contact-panel-desc {
@@ -2961,6 +2962,7 @@ a.contact-info-val:hover {
   color: #64748b;
   line-height: 1.5;
   margin-bottom: 1.5rem;
+  text-transform: capitalize;
 }
 
 /* Form Controls */
@@ -3061,7 +3063,7 @@ a.contact-info-val:hover {
 /* ==========================================================================
    Mobile Side Offcanvas Navigation Drawer (Exact Reference Design)
    ========================================================================== */
-@media (max-width: 991.98px) {
+/* @media (max-width: 991.98px) {
   header.sticky-top {
     z-index: 1045;
   }
@@ -3171,10 +3173,173 @@ a.contact-info-val:hover {
     margin-top: auto !important;
     padding: 0.75rem 1.5rem !important;
   }
-}
+} */
 
 /* Ensure on Desktop (min-width: 992px) the offcanvas sits horizontally as a standard navbar */
-@media (min-width: 992px) {
+/* @media (min-width: 992px) {
+  #navbarOffcanvas.offcanvas-start {
+    position: static;
+    z-index: auto;
+    flex-grow: 1;
+    width: auto !important;
+    height: auto !important;
+    visibility: visible !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: none !important;
+    overflow: visible;
+  }
+
+  #navbarOffcanvas .offcanvas-header {
+    display: none !important;
+  }
+
+  #navbarOffcanvas .offcanvas-body {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  #navbarOffcanvas .navbar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    margin-bottom: 0 !important;
+  }
+} */
+
+
+
+
+/* latest code  */
+/* ==========================================================================
+   Mobile Side Offcanvas Navigation Drawer (Exact Reference Design)
+   ========================================================================== */
+@media (max-width: 1199.98px) {
+  header.sticky-top {
+    z-index: 1045;
+  }
+
+  header.sticky-top:has(.offcanvas.show) {
+    z-index: 1055;
+  }
+
+  #navbarOffcanvas.offcanvas,
+  #navbarOffcanvas.offcanvas-start {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    width: 320px !important;
+    max-width: 82vw !important;
+    background-color: #ffffff !important;
+    border: none !important;
+    box-shadow: 6px 0 28px rgba(6, 43, 85, 0.16) !important;
+    z-index: 1055 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    transform: translateX(-100%) !important;
+    visibility: hidden !important;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease !important;
+  }
+
+  #navbarOffcanvas.offcanvas.show,
+  #navbarOffcanvas.offcanvas-start.show {
+    transform: none !important;
+    visibility: visible !important;
+  }
+
+  .offcanvas-header {
+    padding: 1.25rem 1.5rem !important;
+    background-color: #ffffff !important;
+    border-bottom: 1px solid rgba(6, 43, 85, 0.08) !important;
+    flex-shrink: 0 !important;
+  }
+
+  .offcanvas-logo-img {
+    height: 38px !important;
+    width: auto !important;
+    object-fit: contain !important;
+  }
+
+  .offcanvas-close-btn {
+    font-size: 0.95rem;
+    opacity: 0.65;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    padding: 0.5rem;
+    cursor: pointer;
+  }
+
+  .offcanvas-close-btn:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+  }
+
+  .offcanvas-body {
+    padding: 1.5rem 1.5rem 2rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-grow: 1 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .offcanvas-body .navbar-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .offcanvas-body .nav-item {
+    border-bottom: 1px solid rgba(6, 43, 85, 0.06) !important;
+  }
+
+  .offcanvas-body .nav-link {
+    color: var(--primary-navy) !important;
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.85rem 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+  }
+
+  .offcanvas-body .nav-link:hover,
+  .offcanvas-body .nav-link.active {
+    color: var(--accent-orange) !important;
+    padding-left: 6px !important;
+  }
+
+  .offcanvas-body .header-cta-orange {
+    width: 100% !important;
+    justify-content: center !important;
+    margin-top: auto !important;
+    padding: 0.75rem 1.5rem !important;
+  }
+
+  .navbar-corporate .nav-link::after {
+    display: none;
+  }
+}
+
+
+/* latest code */
+/* Desktop (1200px and up): offcanvas sits horizontally as a standard navbar */
+@media (min-width: 1200px) {
   #navbarOffcanvas.offcanvas-start {
     position: static;
     z-index: auto;
@@ -3766,4 +3931,8 @@ p,
   border: none;
   outline: none;
   box-shadow: none;
+}
+
+.navbar {
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23062B55' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
