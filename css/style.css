@@ -756,7 +756,7 @@ header.sticky-top.header-scrolled {
 /* ==========================================================================
    A2. 5 Core Sector Cards (Exact Reference Design Style - Standalone Cards)
    ========================================================================== */
-.hero-docked-cards-section {
+/* .hero-docked-cards-section {
   position: relative;
   z-index: 5;
   margin-top: -100px;
@@ -764,7 +764,7 @@ header.sticky-top.header-scrolled {
   padding: 0;
 }
 
-/* Individual Reference Style Card */
+
 .hero-dock-card {
   background: rgba(255, 255, 255, 0.2);
   border-radius: 16px;
@@ -788,7 +788,7 @@ header.sticky-top.header-scrolled {
   border-color: rgba(255, 121, 0, 0.45);
 }
 
-/* Dark Square Icon Badge (Exact Reference Silhouette) */
+
 .dock-card-badge {
   width: 48px;
   height: 48px;
@@ -811,7 +811,7 @@ header.sticky-top.header-scrolled {
   box-shadow: 0 6px 18px rgba(255, 121, 0, 0.38);
 }
 
-/* Card Body */
+
 .dock-card-body {
   display: flex;
   flex-direction: column;
@@ -843,14 +843,14 @@ header.sticky-top.header-scrolled {
   flex-grow: 1;
 }
 
-/* Bottom margin adjusted as MORE link was removed */
+
 .dock-card-desc {
   margin-bottom: 0;
 }
 
 
 
-/* Responsiveness */
+
 @media (max-width: 768px) {
   .hero-docked-cards-section {
     margin-top: -40px;
@@ -862,7 +862,7 @@ header.sticky-top.header-scrolled {
   .hero-dock-card {
     padding: 1.35rem 1rem 1.15rem;
   }
-}
+} */
 
 /* ==========================================================================
    B. About Us Section - Exact Reference Design Style (Corporate Consulting)
@@ -3029,6 +3029,46 @@ a.contact-info-val:hover {
 
 .btn-quote-submit:active {
   transform: translateY(0);
+}
+
+.btn-quote-submit:disabled {
+  opacity: 0.78;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 4px 12px rgba(255, 121, 0, 0.2);
+}
+
+.gsr-hp-field {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.quote-form .quote-form-control.is-invalid,
+.quote-form .quote-form-select.is-invalid,
+.quote-form.was-validated .quote-form-control:invalid,
+.quote-form.was-validated .quote-form-select:invalid {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.10);
+}
+
+.quote-form .quote-form-control.is-valid,
+.quote-form .quote-form-select.is-valid {
+  border-color: #198754;
+}
+
+.quote-form .invalid-feedback {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #dc3545;
+  margin-top: 5px;
+  line-height: 1.35;
 }
 
 .quote-form-alert {

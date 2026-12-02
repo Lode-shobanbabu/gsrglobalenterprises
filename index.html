@@ -1156,15 +1156,8 @@
       </div>
     </section>
 
-    <!-- ==========================================================================
-         F. OUR COMMITMENT (EXACT REFERENCE DESIGN - 3D PHONE MOCKUP & JOURNEY)
-         ========================================================================== -->
-    <!-- ==========================================================================
-         F. OUR COMMITMENT (EXECUTIVE PROCUREMENT SHOWCASE BANNER)
-         ========================================================================== -->
-    <!-- ==========================================================================
-         F. OUR COMMITMENT (FULL-WIDTH EXECUTIVE PROCUREMENT BANNER)
-         ========================================================================== -->
+
+
     <!-- ==========================================================================
          F. OUR COMMITMENT (FULL-WIDTH SINGLE BACKGROUND BANNER)
          ========================================================================== -->
@@ -1296,7 +1289,14 @@
               </p>
 
               <!-- Procurement Enquiry Form -->
-              <form id="procurementQuoteForm" class="quote-form" novalidate>
+              <form id="procurementQuoteForm" class="quote-form" action="send-mail.php" method="POST" novalidate>
+                <!-- Anti-Spam Honeypot Field (Hidden from Real Users) -->
+                <div class="gsr-hp-field" aria-hidden="true">
+                  <label for="quoteWebsiteHp">Leave this field empty</label>
+                  <input type="text" id="quoteWebsiteHp" name="gsr_hp_check" tabindex="-1" autocomplete="new-password"
+                    value="">
+                </div>
+
                 <div class="row g-3">
 
                   <!-- 1. Full Name -->
@@ -1304,7 +1304,8 @@
                     <label for="quoteFullName" class="quote-form-label">Full Name <span
                         class="text-danger">*</span></label>
                     <input type="text" class="form-control quote-form-control" id="quoteFullName" name="fullName"
-                      placeholder="e.g., Rajesh Kumar" required>
+                      placeholder="e.g., Rajesh Kumar" minlength="2" maxlength="120" required>
+                    <div class="invalid-feedback" id="quoteFullNameError"></div>
                   </div>
 
                   <!-- 2. Company / Organization -->
@@ -1312,7 +1313,8 @@
                     <label for="quoteCompany" class="quote-form-label">Company / Organization <span
                         class="text-danger">*</span></label>
                     <input type="text" class="form-control quote-form-control" id="quoteCompany" name="company"
-                      placeholder="e.g., Apex Healthcare Pvt. Ltd." required>
+                      placeholder="e.g., Apex Healthcare Pvt. Ltd." minlength="2" maxlength="150" required>
+                    <div class="invalid-feedback" id="quoteCompanyError"></div>
                   </div>
 
                   <!-- 3. Business Email -->
@@ -1320,7 +1322,8 @@
                     <label for="quoteEmail" class="quote-form-label">Business Email <span
                         class="text-danger">*</span></label>
                     <input type="email" class="form-control quote-form-control" id="quoteEmail" name="email"
-                      placeholder="name@company.com" required>
+                      placeholder="name@company.com" maxlength="160" required>
+                    <div class="invalid-feedback" id="quoteEmailError"></div>
                   </div>
 
                   <!-- 4. Contact Number -->
@@ -1328,7 +1331,8 @@
                     <label for="quotePhone" class="quote-form-label">Contact Number <span
                         class="text-danger">*</span></label>
                     <input type="tel" class="form-control quote-form-control" id="quotePhone" name="phone"
-                      placeholder="+91 98765 43210" required>
+                      placeholder="+91 98765 43210" maxlength="25" required>
+                    <div class="invalid-feedback" id="quotePhoneError"></div>
                   </div>
 
                   <!-- 5. Industry (Dropdown) -->
@@ -1346,6 +1350,7 @@
                       <option value="IT &amp; Technology">IT &amp; Technology</option>
                       <option value="Other Sourcing Requirement">Other Sourcing Requirement</option>
                     </select>
+                    <div class="invalid-feedback" id="quoteIndustryError"></div>
                   </div>
 
                   <!-- 6. Product / Service Required -->
@@ -1353,14 +1358,16 @@
                     <label for="quoteProduct" class="quote-form-label">Product / Service Required <span
                         class="text-danger">*</span></label>
                     <input type="text" class="form-control quote-form-control" id="quoteProduct" name="product"
-                      placeholder="e.g., Solar Panels / Lab Computers" required>
+                      placeholder="e.g., Solar Panels / Lab Computers" minlength="2" maxlength="200" required>
+                    <div class="invalid-feedback" id="quoteProductError"></div>
                   </div>
 
                   <!-- 7. Quantity / Project Requirements -->
                   <div class="col-12">
                     <label for="quoteQuantity" class="quote-form-label">Quantity / Project Requirements</label>
                     <input type="text" class="form-control quote-form-control" id="quoteQuantity" name="quantity"
-                      placeholder="e.g., 150 Units / Turnkey Institutional Supply">
+                      placeholder="e.g., 150 Units / Turnkey Institutional Supply" maxlength="200">
+                    <div class="invalid-feedback" id="quoteQuantityError"></div>
                   </div>
 
                   <!-- 8. Message -->
@@ -1369,7 +1376,8 @@
                         class="text-danger">*</span></label>
                     <textarea class="form-control quote-form-control" id="quoteMessage" name="message" rows="3"
                       placeholder="Provide any additional specifications, delivery timelines or special requirements..."
-                      required></textarea>
+                      minlength="5" maxlength="3000" required></textarea>
+                    <div class="invalid-feedback" id="quoteMessageError"></div>
                   </div>
 
                   <!-- Submit Button -->
@@ -1383,7 +1391,7 @@
                 </div>
 
                 <!-- Form Feedback Alert (Hidden by default) -->
-                <div class="quote-form-alert d-none mt-3" id="quoteFormAlert">
+                <div class="quote-form-alert d-none mt-3" id="quoteFormAlert" aria-live="polite">
                   <div class="alert alert-success d-flex align-items-center gap-2 mb-0" role="alert">
                     <i class="bi bi-check-circle-fill fs-5"></i>
                     <span>Thank you! Your procurement enquiry has been received. Our team will contact you
