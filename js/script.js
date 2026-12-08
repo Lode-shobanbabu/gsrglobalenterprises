@@ -628,18 +628,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!val || !val.trim()) return 'Please select your industry sector.';
         return '';
       },
-      product: (val) => {
-        const v = val.trim();
-        if (!v) return 'Please enter the product or service required.';
-        if (v.length < 2) return 'Please enter at least 2 characters for product or service.';
-        if (v.length > 200) return 'Product / service required must not exceed 200 characters.';
-        return '';
-      },
-      quantity: (val) => {
-        const v = val.trim();
-        if (v.length > 200) return 'Quantity / requirements must not exceed 200 characters.';
-        return '';
-      },
+      // product: (val) => {
+      //   const v = val.trim();
+      //   if (!v) return 'Please enter the product or service required.';
+      //   if (v.length < 2) return 'Please enter at least 2 characters for product or service.';
+      //   if (v.length > 200) return 'Product / service required must not exceed 200 characters.';
+      //   return '';
+      // },
+      // quantity: (val) => {
+      //   const v = val.trim();
+      //   if (v.length > 200) return 'Quantity / requirements must not exceed 200 characters.';
+      //   return '';
+      // },
       message: (val) => {
         const v = val.trim();
         if (!v) return 'Please enter your enquiry message.';
