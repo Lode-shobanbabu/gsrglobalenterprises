@@ -241,8 +241,8 @@ $data = [
     'email'    => cleanSingleLine($_POST['email'] ?? ''),
     'phone'    => cleanSingleLine($_POST['phone'] ?? ''),
     'industry' => cleanSingleLine($_POST['industry'] ?? ''),
-    'product'  => cleanSingleLine($_POST['product'] ?? ''),
-    'quantity' => cleanSingleLine($_POST['quantity'] ?? ''),
+    // 'product'  => cleanSingleLine($_POST['product'] ?? ''),
+    // 'quantity' => cleanSingleLine($_POST['quantity'] ?? ''),
     'message'  => cleanMultiLine($_POST['message'] ?? ''),
 ];
 
@@ -284,13 +284,13 @@ if ($data['industry'] === '' || textLength($data['industry']) > 120) {
     $errors['industry'] = 'Please select your industry sector.';
 }
 
-if (textLength($data['product']) < 2 || textLength($data['product']) > 200) {
-    $errors['product'] = 'Please specify the product or service required.';
-}
+// if (textLength($data['product']) < 2 || textLength($data['product']) > 200) {
+//     $errors['product'] = 'Please specify the product or service required.';
+// }
 
-if (textLength($data['quantity']) > 200) {
-    $errors['quantity'] = 'Quantity / project requirements must not exceed 200 characters.';
-}
+// if (textLength($data['quantity']) > 200) {
+//     $errors['quantity'] = 'Quantity / project requirements must not exceed 200 characters.';
+// }
 
 if (textLength($data['message']) < 5 || textLength($data['message']) > 3000) {
     $errors['message'] = 'Please enter your enquiry message (at least 5 characters).';
@@ -306,7 +306,8 @@ if (!empty($errors)) {
 
 // 7. Duplicate & Rate-Limit Protection
 $clientIp       = getClientIp();
-$submissionHash = hash('sha256', strtolower($data['email']) . '|' . strtolower($data['product']) . '|' . $data['message']);
+// $submissionHash = hash('sha256', strtolower($data['email']) . '|' . strtolower($data['product']) . '|' . $data['message']);
+$submissionHash = hash('sha256', strtolower($data['email']) . '|' . $data['message']);
 $cooldown       = (int) ($config['rate_limit_seconds'] ?? 60);
 $rateLimit      = checkRateLimit($clientIp, $submissionHash, $cooldown);
 
