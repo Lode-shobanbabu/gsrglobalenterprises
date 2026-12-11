@@ -455,10 +455,12 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
+    const itemCount = dots.length;
+
     const loop = () => {
       if (!isPaused && !isTransitioning) {
         const stride = getStride();
-        const cycle = stride * 2; // 2 repeating cards per cycle
+        const cycle = stride * itemCount;
         currentX += speed;
 
         if (currentX >= cycle) {
@@ -467,8 +469,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         track.style.transform = `translate3d(-${currentX}px, 0, 0)`;
 
-        // Calculate active card index (0 or 1) based on current scroll position
-        const activeIdx = Math.floor((currentX + stride * 0.4) / stride) % 2;
+        // Calculate active card index based on current scroll position
+        const activeIdx = Math.floor((currentX + stride * 0.4) / stride) % itemCount;
         updateDots(activeIdx);
       }
       animId = requestAnimationFrame(loop);
@@ -498,12 +500,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const deltaX = touchLastX - touchX;
       touchLastX = touchX;
       const stride = getStride();
-      const cycle = stride * 2;
+      const cycle = stride * itemCount;
       currentX += deltaX;
       if (currentX < 0) currentX += cycle;
       if (currentX >= cycle) currentX = currentX % cycle;
       track.style.transform = `translate3d(-${currentX}px, 0, 0)`;
-      const activeIdx = Math.floor((currentX + stride * 0.4) / stride) % 2;
+      const activeIdx = Math.floor((currentX + stride * 0.4) / stride) % itemCount;
       updateDots(activeIdx);
     }, { passive: true });
 
@@ -520,7 +522,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         const targetIdx = parseInt(dot.getAttribute('data-index') || '0', 10);
         const stride = getStride();
-        const cycle = stride * 2;
+        const cycle = stride * itemCount;
 
         isTransitioning = true;
         // Target scroll alignment
